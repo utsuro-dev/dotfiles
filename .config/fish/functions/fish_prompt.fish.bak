@@ -1,0 +1,23 @@
+function fish_prompt
+    # Configurazione colori originali Kali
+    set -l blue (set_color 68a1f3)     
+    set -l white (set_color dfdfdf)    
+    set -l green (set_color 7bc722)    
+    set -l normal (set_color normal)   
+    
+    # Sostituiamo il percorso abbreviato con quello completo (~/cartella/sottocartella)
+    set -l full_path (string replace (realpath ~) "~" (pwd))
+    
+    # Prima linea: ┌──(gabry@master)-[~/.config/fish/functions]
+    echo -n $blue"┌──("
+    echo -n $white"$USER@$hostname"
+    echo -n $blue")-["
+    echo -n $green$full_path
+    echo -n $blue"]"
+    echo "" 
+    
+    # Seconda linea: └─$ 
+    echo -n $blue"└─"
+    echo -n $white"\$ "
+    echo -n $normal
+end
