@@ -1,0 +1,110 @@
+configuration {
+    modi:                       "drun";
+    show-icons:                 true;
+    icon-theme:                 "Papirus";
+    drun-display-format:        "{name}\n<span weight='light' size='small' foreground='#A0A0A0'>{comment}</span>";
+    font:                       "JetBrains Mono 11";
+
+    /* Interattività fluida stile Web */
+    scroll-method:              0;
+    normalize-match:            true;
+    matching:                   "fuzzy";
+
+    /* Mouse istantaneo e clicco dinamico */
+    hover-select:               true;
+    me-select-entry:            "MouseSecondary";
+    me-accept-entry:            "MousePrimary";
+
+    /* Scorciatoie Tastiera e Risoluzione Conflitti */
+    kb-select-all:              "Control+u";
+    kb-remove-word-back:        "";
+    kb-remove-to-sol:           "";
+    kb-remove-char-back:        "BackSpace,Control+BackSpace";
+    kb-clear-line:              "Control+a";
+}
+
+@theme "/dev/null"
+
+* {
+    bg:      #1E1E2E;
+    fg:      #CDD6F4;
+    accent:  #89B4FA;
+    bg-sel:  #313244;
+}
+
+window {
+    background-color: @bg;
+    text-color:       @fg;
+    border:           2px;
+    border-color:     @accent;
+    border-radius:    16px;       /* Angoli più morbidi stile Web 2.0 */
+    width:            640px;
+    padding:          24px;
+}
+
+mainbox {
+    background-color: transparent;
+    children:         [ inputbar, listview ];
+    spacing:          20px;
+}
+
+inputbar {
+    background-color: @bg-sel;
+    text-color:       @fg;
+    border-radius:    10px;
+    padding:          12px 18px;
+    children:         [ entry ];
+}
+
+entry {
+    background-color: transparent;
+    text-color:       @fg;
+    placeholder:      "Cerca applicazione...";
+    placeholder-color:#7F849C;
+}
+
+listview {
+    background-color: transparent;
+    columns:          1;
+    lines:            6;
+    fixed-height:     true;
+    spacing:          12px;
+    scrollbar:        true;
+}
+
+scrollbar {
+    width:            6px;
+    border:           0;
+    handle-width:     6px;
+    handle-color:     @accent;
+    background-color: @bg-sel;
+    margin:           0px 0px 0px 12px;
+    border-radius:    10px;       /* Barra arrotondata e moderna */
+}
+
+element {
+    background-color: transparent;
+    text-color:       @fg;
+    border-radius:    10px;
+    padding:          10px 16px;
+    spacing:          18px;
+    orientation:      horizontal;
+}
+
+/* Effetto Hover / Selezione Web-style */
+element selected {
+    background-color: @bg-sel;
+    text-color:       @accent;
+}
+
+element-icon {
+    background-color: transparent;
+    size:             44px;       /* Icone leggermente più grandi per maggiore impatto visivo */
+    vertical-align:   0.5;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}

@@ -1,0 +1,14 @@
+mode=drun
+show=drun
+width=550
+lines=6
+location=center
+always_parse_dotdesktop=true
+show_descriptions=true
+allow_images=true
+image_size=36
+term=kitty
+hide_scroll=true
+print_command=true
+insensitive=true
+allow_markup=true

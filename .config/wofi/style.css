@@ -1,0 +1,116 @@
+/* Struttura principale della finestra: scura e minimale */
+window {
+    background-color: #12131a;    /* Sfondo principale */
+    color: #e2e4e9;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 14px;
+    border: 1px solid #1f2029;   /* Bordo esterno sottile */
+    border-radius: 16px;          /* Angoli arrotondati moderni */
+}
+
+/* Spaziatura del box interno */
+#outer-box {
+padding: 16px;
+}
+
+/* Contenitore che aggiunge il contatore in fondo stile Walker */
+#main-box::after {
+content: "65 risultati trovati";
+font-size: 11px;
+color: #62677b;
+padding: 8px 12px 0px 12px;
+margin-top: 4px;
+border-top: 1px solid #1f2029;
+display: block;
+}
+
+/* Barra di ricerca principale */
+#input {
+background-color: #1a1b24;
+color: #f1f2f4;
+border: 1px solid #282a36;
+border-radius: 10px;
+padding: 10px 14px;
+margin-bottom: 12px;
+outline: none;
+}
+
+/* NASCONDE IL TESTO "drun" DALLA BARRA DI RICERCA */
+#input placeholder {
+color: transparent;
+}
+
+/* Evidenziazione del testo selezionato all'interno dell'input */
+#input selection {
+background-color: #3e425b;
+color: #ffffff;
+}
+
+/* Lista dei risultati */
+#scroll {
+margin-top: 4px;
+}
+
+/* Contenitore interno del testo */
+#text {
+padding: 2px;
+}
+
+/* Nome dell'applicazione (Riga superiore) */
+#text block:first-child {
+font-weight: 500;
+font-size: 14px;
+color: #f1f2f4;
+}
+
+/* Descrizione dell'applicazione (Riga inferiore) */
+#text block:last-child {
+font-size: 11px;
+font-weight: 400;
+color: #62677b;
+}
+
+/* Singolo elemento della lista (Riga applicazione e sotto-azioni) */
+#entry {
+padding: 8px 12px;
+margin-bottom: 4px;
+border-radius: 8px;
+background-color: transparent;
+}
+
+/* EFFETTO HOVER E SELEZIONE ATTIVO */
+#entry:selected, #entry:hover {
+background-color: #1a1b24;
+outline: none;
+box-shadow: none;
+}
+
+/* Il titolo dell'elemento selezionato si illumina in blu pastello */
+#entry:selected #text block:first-child, #entry:hover #text block:first-child {
+color: #89b4fa;
+}
+
+/* La descrizione dell'elemento selezionato diventa più chiara */
+#entry:selected #text block:last-child, #entry:hover #text block:last-child {
+color: black;
+}
+
+/* Sfondo del sotto-contenitore rosso opaco */
+#expander-box {
+background-color: black;
+border: 1px solid transparent;
+border-radius: 10px;
+padding: 6px;
+box-shadow: none;
+}
+
+/* Rende trasparente la lista interna per mostrare il rosso dell'expander */
+#expander-box list {
+background-color: transparent;
+background: transparent;
+}
+
+/* Icona dell'applicazione */
+#img {
+margin-right: 14px;
+}
