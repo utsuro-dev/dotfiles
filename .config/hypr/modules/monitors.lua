@@ -2,16 +2,16 @@
 -- https://wiki.hypr.land/Configuring/Basics/Monitors/
 
 hl.monitor({
-    output   = "",
-    mode     = "preferred",
-    position = "auto",
-    scale    = 1.25,
+	output = "eDP-1",
+	mode = "preferred",
+	position = "0x0",
+	scale = 1.20,
 })
 
 hl.monitor({
-    output   = "HDMI-A-1",
-    mode     = "1920x1080@59.94",
-    position = "auto",
-    scale    = 1,
-    mirror   = "eDP-1",
+	output = "HDMI-A-1",
+	mode = "preferred",
+	position = "auto",
+	scale = 1,
+	mirror = "eDP-1",
 })

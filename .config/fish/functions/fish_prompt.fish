@@ -1,90 +1,61 @@
 function fish_prompt
-        set -l __last_command_exit_status $status
-    
-        if not set -q -g __fish_arrow_functions_defined
-                set -g __fish_arrow_functions_defined
-                function _git_branch_name
-                        set -l branch (git symbolic-ref --quiet HEAD 2>/dev/null)
-                        if set -q branch[1]
-                                echo (string replace -r '^refs/heads/' '' $branch)
-                        else
-                                echo (git rev-parse --short HEAD 2>/dev/null)
-                        end
-                end
-        
-                function _is_git_dirty
-                        not command git diff-index --cached --quiet HEAD -- &>/dev/null
-                        or not command git diff --no-ext-diff --quiet --exit-code &>/dev/null
-                end
-        
-                function _is_git_repo
-                        type -q git
-                        or return 1
-                        git rev-parse --git-dir >/dev/null 2>&1
-                end
-        
-                function _hg_branch_name
-                        echo (hg branch 2>/dev/null)
-                end
-        
-                function _is_hg_dirty
-                        set -l stat (hg status -mard 2>/dev/null)
-                        test -n "$stat"
-                end
-        
-                function _is_hg_repo
-                        fish_print_hg_root >/dev/null
-                end
-        
-                function _repo_branch_name
-                        _$argv[1]_branch_name
-                end
-        
-                function _is_repo_dirty
-                        _is_$argv[1]_dirty
-                end
-        
-                function _repo_type
-                        if _is_hg_repo
-                                echo hg
-                                return 0
-                        else if _is_git_repo
-                                echo git
-                                return 0
-                        end
-                        return 1
-                end
-        end
-    
-        set -l cyan (set_color -o cyan)
-        set -l yellow (set_color -o yellow)
-        set -l red (set_color -o red)
-        set -l green (set_color -o green)
-        set -l blue (set_color -o blue)
-        set -l normal (set_color --reset)
-    
-        set -l arrow_color "$green"
-        if test $__last_command_exit_status != 0
-                set arrow_color "$red"
-        end
-    
-        set -l arrow "$arrow_color➜ "
-        if fish_is_root_user
-                set arrow "$arrow_color# "
-        end
-    
-        set -l cwd $cyan(prompt_pwd | path basename)
-    
-        set -l repo_info
-        if set -l repo_type (_repo_type)
-                set -l repo_branch $red(_repo_branch_name $repo_type)
-                set repo_info "$blue $repo_type:($repo_branch$blue)"
-        
-                if _is_repo_dirty $repo_type
-                        set -l dirty "$yellow ✗"
-                        set repo_info "$repo_info$dirty"
-                end
-        end
-    
-        echo -n -s $arrow ' '$cwd $repo_info $normal ' '
+    if __fish_prompt_cursor_not_at_top
+        echo
+    end
+
+    set -g fish_prompt_pwd_dir_length 0
+    set -l c_frame (set_color cyan)
+    set -l c_user (set_color -o blue)
+    set -l c_path (set_color 00d787)
+    set -l c_sym (set_color -o blue)
+    set -l c_reset (set_color normal)
+
+    # Gestione dell'ambiente virtuale Python (fuori dalle parentesi del path)
+    set -l env_str ""
+    if set -q VIRTUAL_ENV
+        set -l env_name (basename "$VIRTUAL_ENV")
+        set -l env_color (set_color -o yellow)
+        set -l dim_color (set_color cyan)
+        set env_str "$dim_color ($env_color$env_name$dim_color)"
+    end
+
+    printf '%s┌──(%s%s%s@%s%s%s)-[%s%s%s]%s%s\n' \
+        $c_frame \
+        $c_user $USER $c_frame $c_user $hostname \
+        $c_frame \
+        $c_path (prompt_pwd) \
+        $c_frame \
+        $env_str \
+        $c_reset
+
+    printf '%s└─%s$%s ' \
+        $c_frame \
+        $c_sym \
+        $c_reset
+end
+
+function __fish_prompt_cursor_not_at_top --description 'Vero se il cursore NON è sulla riga 1 del terminale'
+    if not status is-interactive
+        return 1
+    end
+
+    set -l old_stty (stty -g < /dev/tty 2>/dev/null)
+    if test -z "$old_stty"
+        return 1
+    end
+
+    stty -echo -icanon time 1 min 0 </dev/tty 2>/dev/null
+
+    printf '\e[6n' >/dev/tty
+    set -l response (dd bs=1 count=32 2>/dev/null < /dev/tty | string collect)
+
+    stty $old_stty </dev/tty 2>/dev/null
+
+    set -l row (string match -rg '\e\[(\d+);\d+R' -- $response)
+
+    if test -z "$row"
+        return 1
+    end
+
+    test "$row" -gt 1
 end
