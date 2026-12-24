@@ -9,7 +9,7 @@ clipboardServer = "copyq --start-server"
 
 -- SHELL INTERFACE
 lockscreen = "hyprlock"
-suspend = "systemctl suspend"
+suspend = "loginctl lock-session && sleep 0.5 && systemctl suspend"
 shell = "LC_TIME=it_IT.UTF-8 noctalia"
 launcher = "noctalia msg panel-toggle launcher"
 sessionMenu = "noctalia msg panel-toggle session"

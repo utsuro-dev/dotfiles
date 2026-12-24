@@ -13,6 +13,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(sessionMenu))
 hl.bind(mainMod .. " + J", hl.dsp.exec_cmd(lockscreen))
 hl.bind(mainMod .. " + K", hl.dsp.exec_cmd(suspend))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(emoji))
+hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("bash ~/.config/waybar/script.sh"))
 
 -- WINDOW CLOSE
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
