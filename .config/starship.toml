@@ -1,0 +1,48 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[](#8a8a8a)\
+$username\
+[](bg:#5e5e5e fg:#8a8a8a)\
+$directory\
+[ ](fg:#5e5e5e)\
+"""
+
+# ── PROMPT DESTRO — staccato dalla powerline ──────
+right_format = """$python"""
+ 
+[username]
+show_always = true
+style_user = "bg:#8a8a8a fg:#ffffff bold"
+style_root = "bg:#8a8a8a fg:#ffffff bold"
+format = '[$user ]($style)'
+disabled = false
+ 
+[directory]
+style = "bg:#5e5e5e fg:#ffffff bold"
+format = "[ $path ]($style)"
+truncation_length = 0
+truncate_to_repo = false
+#truncation_symbol = "…/"
+ 
+# Here is how you can shorten some long paths by text replacement
+# similar to mapped_locations in Oh My Posh:
+[directory.substitutions]
+"Documents" = "󰈙 Documents"
+"Downloads" = "󰥥 Downloads"
+"Music" = "󰈣 Music"
+"Pictures" = " Pictures"
+# Keep in mind that the order matters. For example:
+# "Important Documents" = " 󰈙 "
+# will not be replaced, because "Documents" was already substituted before.
+# So either put "Important Documents" before "Documents" or use the substituted version:
+# "Important 󰈙 " = " 󰈙 "
+ 
+# ---------- Ambiente Python (solo quando un venv è attivo) ----------
+[python]
+symbol = " "
+style = "fg:#d0d0d0 bold"
+format = '[$symbol$virtualenv]($style)'
+detect_extensions = []
+detect_files = []
+detect_folders = []

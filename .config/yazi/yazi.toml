@@ -1,0 +1,49 @@
+# yazi.toml
+
+[opener]
+# Editor esplicito per file di testo e indefiniti
+edit = [
+	{ run = 'nvim %s', block = true, for = "unix" },
+]
+
+# Browser per file HTML e PDF
+browser = [
+	{ run = 'xdg-open %s', orphan = true, for = "unix" } # Sostituisci xdg-open con 'brave', 'firefox' o 'chrome' se preferisci
+]
+
+# Visualizzatore per immagini
+immagine = [
+	{ run = 'loupe %s', orphan = true, for = "unix" }
+]
+
+# Programma per file audio
+audio_player = [
+	{ run = 'audacity %s', orphan = true, for = "unix" }
+]
+
+[open]
+prepend_rules = [
+	# 1. Mantieni l'apertura corretta delle cartelle dentro Yazi
+	{ url = "*/", use = "edit" },
+
+	# 2. File di testo con estensione specifica (.txt e .md)
+	{ url = "*.txt", use = "edit" },
+	{ url = "*.md", use = "edit" },
+
+	# 3. File specifici senza estensione (i PKGBUILD di Arch Linux)
+	{ url = "*/PKGBUILD", use = "edit" },
+	{ url = "PKGBUILD", use = "edit" },
+
+	# 4. Pagine web (.html) e PDF aperti con il browser
+	{ url = "*.html", use = "browser" },
+	{ url = "*.pdf", use = "browser" },
+
+	# 5. Formati immagine associati a Loupe (MIME-type rileva png, jpg, webp, ecc.)
+	{ mime = "image/*", use = "immagine" },
+
+  # 6. Formati audio associati ad Audacity (rileva .mp3, .wav, .flac, ecc.)
+	{ mime = "audio/*", use = "audio_player" },
+
+	# 6. Fallback universale: qualsiasi altro file o tipo non definito viene aperto con nvim
+	{ url = "*", use = "edit" },
+]
