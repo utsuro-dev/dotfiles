@@ -1,0 +1,9 @@
+[user]
+	email = gabriele.cavallo.contact@gmail.com
+	name = haruki-san-git
+[credential]
+	helper = store
+[core]
+	autocrlf = input
+[advice]
+	defaultBranchName = false
